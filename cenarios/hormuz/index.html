@@ -20,7 +20,24 @@
 </head>
 <body>
   <header class="topo"><div class="topo-conteudo"><div class="marca-linha"><a class="marca" href="https://quantimportbrazil.github.io/"><img src="/pages/assets/logo.png" alt="Logotipo QuantImport"><span>QuantImport</span></a><nav class="navegacao" aria-label="Navegação principal"><a href="/">Início</a><a href="/pages/">Publicações</a></nav></div><h1>Cenário Hormuz</h1></div></header>
-  <main><section class="introducao"><p>Restrição da passagem pelo Estreito de Hormuz.</p><p>Este cenário transforma apenas variáveis explicativas; a identidade e os valores realizados do alvo são preservados.</p></section><p><a class="link-voltar" href="/pages/cenarios/">← Voltar para Cenários</a></p></main>
+  <main><section class="introducao"><p><strong>Restrição da passagem pelo Estreito de Hormuz</strong></p><p>Nas previsões emitidas a partir de abril de 2026, o cenário considera nulo o comércio exterior de Bahrein, Catar, Kuwait e Iraque durante os seis meses seguintes à data de emissão. Os dados realizados permanecem inalterados.</p></section><p id="voltar-pagina-anterior" hidden><a class="link-voltar" href="#">← Voltar para a página anterior</a></p>
+    <p><a class="link-voltar" href="/pages/cenarios/">← Voltar para Cenários</a></p>
+    <script>
+      (function () {
+        if (!document.referrer) return;
+        try {
+          var anterior = new URL(document.referrer);
+          if (anterior.origin !== window.location.origin ||
+              !anterior.pathname.startsWith('/pages/') ||
+              anterior.pathname.startsWith('/pages/cenarios/')) return;
+          var retorno = document.getElementById('voltar-pagina-anterior');
+          retorno.querySelector('a').href = anterior.href;
+          retorno.hidden = false;
+        } catch (_erro) {
+          // Sem uma origem interna válida, exibe somente o retorno geral.
+        }
+      }());
+    </script></main>
   <footer><div class="rodape-conteudo"><p>QuantImport · <a href="mailto:andre.bueno@quantimport.com.br">andre.bueno@quantimport.com.br</a> · Rio de Janeiro, Brasil · <a href="https://quantimportbrazil.github.io/sobre/privacidade.html">Política de Privacidade</a></p></div></footer>
 </body>
 </html>
