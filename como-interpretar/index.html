@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Orientação QuantImport para interpretação de previsões, métricas e gráficos.">
   <title>Como interpretar | QuantImport</title>
+  <link rel="stylesheet" href="/pages/assets/quantimport-paleta.css">
   <style>
-    :root { --verde: #146b45; --verde-escuro: #0d4931; --dourado: #c8a52b; --texto: #20262d; --texto-suave: #667085; --borda: #e3e8e5; --fundo: #f4f7f5; --branco: #fff; --largura: 860px; }
+    :root { --verde: var(--qi-azul-profundo); --verde-escuro: var(--qi-azul-profundo); --dourado: var(--qi-dourado); --texto: var(--qi-texto); --texto-suave: var(--qi-texto); --borda: var(--qi-borda); --fundo: var(--qi-fundo); --branco: var(--qi-superficie); --largura: 860px; }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--texto); background: var(--fundo); font: 1rem/1.6 Arial, Helvetica, sans-serif; }
-    .topo { color: var(--branco); background: linear-gradient(110deg, var(--verde-escuro), var(--verde)); border-bottom: 4px solid var(--dourado); }
+    .topo { color: var(--branco); background: var(--qi-cabecalho); border-bottom: 4px solid var(--dourado); }
     .topo-conteudo, main, .rodape-conteudo { width: min(var(--largura), calc(100% - 48px)); margin-inline: auto; }
     .topo-conteudo { padding: 22px 0 28px; }
     .marca-linha { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .marca { display: inline-flex; align-items: center; gap: 12px; color: var(--branco); text-decoration: none; font-size: 1.45rem; font-weight: 700; }
-    .marca img { display: block; width: 46px; height: 46px; object-fit: contain; border-radius: 50%; }
+    .marca img { display: block; width: 190px; height: auto; max-width: 100%; object-fit: contain; border-radius: 0; }
     .navegacao { display: flex; flex-wrap: wrap; gap: 18px; font-size: .95rem; }
     .navegacao a { color: var(--branco); text-underline-offset: 4px; }
     h1 { margin: 28px 0 0; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; }
@@ -26,23 +27,24 @@
     .limites-previsao { margin: 28px 0; padding-top: 28px; border-top: 1px solid var(--borda); }
     .limites-previsao h2 { margin-bottom: 12px; }
     .limites-previsao p { margin-bottom: 0; }
-    .link-voltar { color: var(--verde-escuro); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .link-voltar { color: var(--qi-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     footer { color: var(--texto-suave); background: var(--branco); border-top: 1px solid var(--borda); }
     .rodape-conteudo { padding: 24px 0; font-size: .92rem; }
     .rodape-conteudo p { margin: 0; }
     .consentimento { position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: min(420px, calc(100% - 40px)); padding: 18px; color: var(--texto); background: var(--branco); border: 1px solid var(--borda); border-radius: 10px; box-shadow: 0 8px 28px rgba(16,24,40,.16); }
     .consentimento p { margin: 0 0 12px; font-size: .92rem; }
-    .consentimento a { color: var(--verde-escuro); }
+    .consentimento a { color: var(--qi-link); }
     .consentimento-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .consentimento button { padding: 8px 12px; color: var(--branco); background: var(--verde); border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
     .consentimento button.recusar { color: var(--verde-escuro); background: transparent; border: 1px solid var(--borda); }
     @media (max-width: 680px) { .topo-conteudo, main, .rodape-conteudo { width: min(100% - 24px, var(--largura)); } .marca-linha { align-items: flex-start; flex-direction: column; } .aviso { padding: 24px; } }
+    .marca { background: #FFFFFF; padding: 5px 9px; border-radius: 4px; }
   </style>
 </head>
 <body>
   <header class="topo"><div class="topo-conteudo">
     <div class="marca-linha">
-      <a class="marca" href="https://quantimportbrazil.github.io/"><img src="/pages/assets/logo.png" alt="Logotipo QuantImport"><span>QuantImport</span></a>
+      <a class="marca" href="https://quantimportbrazil.github.io/"><img src="/pages/assets/quantimport_logo_nome_ao_lado.svg" alt="Logotipo QuantImport"></a>
       <nav class="navegacao" aria-label="Navegação principal"><a href="https://quantimportbrazil.github.io/">Início</a><a href="/pages/">Publicações</a></nav>
     </div>
     <h1>Como interpretar</h1>
@@ -64,7 +66,7 @@
   <footer><div class="rodape-conteudo"><p>QuantImport · <a href="mailto:andre.bueno@quantimport.com.br">andre.bueno@quantimport.com.br</a> · Rio de Janeiro, Brasil · <a href="https://quantimportbrazil.github.io/sobre/privacidade.html">Política de Privacidade</a></p></div></footer>
   <div class="consentimento" id="consentimento" role="dialog" aria-label="Consentimento de cookies" hidden>
     <p>Usamos ferramentas de análise para melhorar o site. Você pode aceitar ou recusar.</p>
-    <div class="consentimento-acoes"><button type="button" data-consent="aceito">Aceitar análise</button><button class="recusar" type="button" data-consent="recusado">Recusar</button> <a href="/privacidade.html">Política de Privacidade</a></div>
+    <div class="consentimento-acoes"><button type="button" data-consent="aceito">Aceitar análise</button><button class="recusar" type="button" data-consent="recusado">Recusar</button> <a href="/sobre/privacidade.html">Política de Privacidade</a></div>
   </div>
   <script>
     document.getElementById('voltar').addEventListener('click', function (evento) {

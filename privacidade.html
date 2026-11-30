@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Política de Privacidade da QuantImport.">
   <title>Política de Privacidade | QuantImport</title>
+  <link rel="stylesheet" href="/pages/assets/quantimport-paleta.css">
   <style>
-    :root { --verde: #146b45; --verde-escuro: #0d4931; --texto: #20262d; --texto-suave: #667085; --borda: #e3e8e5; --fundo: #f4f7f5; --branco: #fff; --largura: 780px; }
+    :root { --verde: var(--qi-azul-petroleo); --verde-escuro: var(--qi-azul-petroleo); --texto: var(--qi-preto); --texto-suave: var(--qi-azul-petroleo); --borda: var(--qi-azul-petroleo); --fundo: var(--qi-branco); --branco: var(--qi-branco); --largura: 780px; }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--texto); background: var(--fundo); font: 1rem/1.6 Arial, Helvetica, sans-serif; }
-    header { padding: 28px 24px; color: var(--branco); background: linear-gradient(110deg, var(--verde-escuro), var(--verde)); border-bottom: 4px solid #c8a52b; }
+    header { padding: 28px 24px; color: var(--branco); background: var(--qi-azul-petroleo); border-bottom: 4px solid var(--qi-laranja-dourado); }
     header a { color: var(--branco); font-weight: 700; }
     main { width: min(var(--largura), calc(100% - 48px)); margin: 32px auto; padding: 28px; background: var(--branco); border: 1px solid var(--borda); border-radius: 10px; }
     h1, h2 { color: var(--verde-escuro); } h1 { margin-top: 0; } h2 { margin-bottom: 6px; font-size: 1.2rem; }
@@ -40,16 +41,16 @@
     }());
   </script>
   <style>
-    .consentimento { position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: min(420px, calc(100% - 40px)); padding: 18px; color: #20262d; background: #fff; border: 1px solid #e3e8e5; border-radius: 10px; box-shadow: 0 8px 28px rgba(16,24,40,.16); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+    .consentimento { position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: min(420px, calc(100% - 40px)); padding: 18px; color: var(--qi-preto); background: var(--qi-branco); border: 1px solid var(--qi-azul-petroleo); border-radius: 10px; box-shadow: 0 8px 28px rgba(16,24,40,.16); font: 16px/1.5 Arial, Helvetica, sans-serif; }
     .consentimento p { margin: 0 0 12px; font-size: .92rem; }
-    .consentimento a { color: #0d4931; }
+    .consentimento a { color: var(--qi-azul-petroleo); }
     .consentimento-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .consentimento button { padding: 8px 12px; color: #fff; background: #146b45; border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
-    .consentimento button.recusar { color: #0d4931; background: transparent; border: 1px solid #e3e8e5; }
+    .consentimento button { padding: 8px 12px; color: var(--qi-branco); background: var(--qi-azul-petroleo); border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .consentimento button.recusar { color: var(--qi-azul-petroleo); background: transparent; border: 1px solid var(--qi-azul-petroleo); }
   </style>
   <div class="consentimento" id="consentimento" role="dialog" aria-label="Consentimento de cookies" hidden>
     <p>Usamos ferramentas de análise para melhorar o site. Você pode aceitar ou recusar.</p>
-    <div class="consentimento-acoes"><button type="button" data-consent="aceito">Aceitar análise</button><button class="recusar" type="button" data-consent="recusado">Recusar</button> <a href="/privacidade.html">Política de Privacidade</a></div>
+    <div class="consentimento-acoes"><button type="button" data-consent="aceito">Aceitar análise</button><button class="recusar" type="button" data-consent="recusado">Recusar</button> <a href="/sobre/privacidade.html">Política de Privacidade</a></div>
   </div>
   <script>
     (function () {

@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="description"
+    content="Previsões QuantImport para Adubos Fosfatados em Brasil • Complexo Portuário do Maranhão."
+  >
+
+  <title>Adubos Fosfatados — Brasil • Complexo Portuário do Maranhão | QuantImport</title>
+  <link rel="stylesheet" href="/pages/assets/quantimport-paleta.css">
+
+  <style>
+    :root {
+      --verde: var(--qi-azul-profundo);
+      --verde-escuro: var(--qi-azul-profundo);
+      --vinho: var(--qi-vinho);
+      --dourado: var(--qi-dourado);
+      --azul: var(--qi-azul-vivo);
+      --vermelho: var(--qi-vinho);
+      --texto: var(--qi-texto);
+      --texto-suave: var(--qi-texto);
+      --borda: var(--qi-borda);
+      --fundo: var(--qi-fundo);
+      --branco: var(--qi-superficie);
+      --largura: 1440px;
+      --legenda-probabilidade-menor: #F9C377;
+      --legenda-probabilidade-intermediaria: #DE9837;
+      --legenda-probabilidade-maior: #A16E28;
+      --legenda-pmf: #F7A93D;
+      --legenda-p1f: #0957C7;
+      --legenda-realizado: #C50027;
+      --legenda-emissao: #F7A93D;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      background: var(--fundo);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topo {
+      color: var(--branco);
+      background:
+        var(--qi-cabecalho);
+      border-bottom: 4px solid var(--dourado);
+    }
+
+    .topo-conteudo,
+    main,
+    .rodape-conteudo {
+      width: min(var(--largura), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topo-conteudo {
+      padding: 22px 0 28px;
+    }
+
+    .marca-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .marca img {
+      display: block;
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .navegacao {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 20px;
+      font-size: .95rem;
+    }
+
+    .navegacao a {
+      color: var(--branco);
+      text-underline-offset: 4px;
+    }
+
+    .identificacao {
+      margin-top: 28px;
+    }
+
+    .identificacao h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1;
+    }
+
+    .direcao {
+      margin: 0 0 8px;
+      color: var(--qi-marfim);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .localizacao {
+      margin: 10px 0 0;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .emissao {
+      margin: 8px 0 0;
+      color: var(--qi-marfim);
+      font-size: 1rem;
+    }
+
+    main {
+      padding: 26px 0 48px;
+    }
+
+    .grafico {
+      margin: 0 0 30px;
+      padding: 24px 34px 32px;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(16, 24, 40, .06);
+    }
+
+    .graficos-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .grafico-controle {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 9px 14px;
+      color: var(--verde-escuro);
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 7px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .grafico-controle:hover,
+    .grafico-controle:focus-visible,
+    .grafico-controle.ativo {
+      color: var(--branco);
+      background: var(--verde-escuro);
+      border-color: var(--verde-escuro);
+    }
+
+    .grafico-controle:focus-visible {
+      outline: 3px solid var(--qi-azul-vivo);
+      outline-offset: 2px;
+    }
+
+    .grafico-controle.mes-destaque {
+      box-shadow: 0 0 0 2px var(--qi-dourado);
+    }
+
+    .grafico-painel[hidden] {
+      display: none;
+    }
+    .botao-fator {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 16px;
+      color: var(--qi-superficie);
+      background: var(--qi-acao);
+      border-radius: 7px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .botao-fator:hover,
+    .botao-fator:focus-visible {
+      background: var(--qi-azul-profundo);
+      text-decoration: underline;
+    }
+    .grafico-controle:disabled {
+      color: var(--qi-texto);
+      background: var(--qi-areia);
+      cursor: not-allowed;
+    }
+
+
+    .grafico h2 {
+      margin: 0 0 18px;
+      color: var(--verde-escuro);
+      font-size: 1.3rem;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .grafico-com-unidade {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .unidade-eixo-y {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    .unidade-eixo-y strong {
+      color: var(--texto);
+      display: block;
+      transform: rotate(-90deg);
+    }
+
+    .grafico img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .nota-marcador {
+      margin: 18px 0 0;
+      color: var(--texto-suave);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .nota-marcador .estrela-pmf {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .graficos-conteudo {
+      display: grid;
+      grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .legenda-compartilhada {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0;
+      padding: 16px 18px;
+      background: var(--qi-fundo);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+    }
+
+    .legenda-secao {
+      min-width: 0;
+    }
+
+    .legenda-secao h3 {
+      margin: 0 0 6px;
+      color: var(--verde-escuro);
+      font-size: .9rem;
+    }
+
+    .legenda-secao ul {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .legenda-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .86rem;
+    }
+
+    .legenda-item a {
+      color: var(--qi-link);
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    .legenda-item a:hover,
+    .legenda-item a:focus-visible {
+      color: var(--qi-azul-profundo);
+    }
+
+    .legenda-marcador {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .legenda-marcador-pmf, .nota-marcador .estrela-pmf { color: var(--legenda-pmf); -webkit-text-stroke: .5px var(--qi-azul-profundo); }
+    .legenda-marcador-p1f { color: var(--legenda-p1f); }
+    .legenda-marcador-realizado { color: var(--legenda-realizado); }
+    .legenda-marcador-mes-destaque {
+      width: 14px;
+      height: 14px;
+      margin: 2px;
+      border: 1px solid var(--qi-borda);
+      border-radius: 3px;
+      box-shadow: 0 0 0 2px var(--qi-dourado);
+    }
+    .legenda-marcador-probabilidade-menor { background: var(--legenda-probabilidade-menor); }
+    .legenda-marcador-probabilidade-intermediaria { background: var(--legenda-probabilidade-intermediaria); }
+    .legenda-marcador-probabilidade-maior { background: var(--legenda-probabilidade-maior); }
+    .legenda-marcador-probabilidade-menor,
+    .legenda-marcador-probabilidade-intermediaria,
+    .legenda-marcador-probabilidade-maior {
+      border: 1px solid var(--qi-azul-profundo);
+      border-radius: 2px;
+      font-size: 0;
+    }
+
+    .legenda-marcador-emissao {
+      color: var(--legenda-emissao);
+      opacity: .65;
+    }
+
+    .imagens-detalhamento {
+      display: grid;
+      gap: 32px;
+    }
+
+    footer {
+      color: var(--texto-suave);
+      background: var(--branco);
+      border-top: 1px solid var(--borda);
+    }
+
+    .rodape-conteudo {
+      padding: 24px 0;
+      font-size: .92rem;
+    }
+
+    .rodape-conteudo p {
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .graficos-conteudo {
+        grid-template-columns: 1fr;
+      }
+
+      .legenda-compartilhada {
+        flex-direction: row;
+        gap: 16px 28px;
+      }
+
+    }
+
+    @media (max-width: 680px) {
+      .topo-conteudo,
+      main,
+      .rodape-conteudo {
+        width: min(100% - 24px, var(--largura));
+      }
+
+      .marca-linha {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .navegacao {
+        justify-content: flex-start;
+      }
+
+      .grafico {
+        padding: 16px;
+      }
+
+      .grafico-controle {
+        flex: 1 1 44px;
+      }
+
+      .legenda-secao {
+        min-width: 145px;
+      }
+
+    }
+    .marca { background: #FFFFFF; padding: 5px 9px; border-radius: 4px; }
+    .marca img { width: 190px; height: auto; max-width: 100%; border-radius: 0; }
+  </style>
+</head>
+
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+
+      <div class="marca-linha">
+
+        <a class="marca" href="https://quantimportbrazil.github.io/">
+          <img
+            src="/pages/assets/quantimport_logo_nome_ao_lado.svg"
+            alt="Logotipo QuantImport"
+          >
+          </a>
+
+        <nav
+          class="navegacao"
+          aria-label="Navegação principal"
+        >
+          <a href="/pages/">Voltar às publicações</a>
+
+          <a href="/pages/importacoes/produto-adubos-fosfatados/">Voltar ao recorte superior</a>
+
+          <a href="/pages/como-interpretar/">
+            Como interpretar os gráficos
+          </a>
+        </nav>
+
+      </div>
+
+      <div class="identificacao">
+        <p class="direcao">Importação</p>
+        <h1>Adubos Fosfatados</h1>
+        <p class="localizacao">Brasil • Complexo Portuário do Maranhão</p>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+<section class="graficos-mensais" data-graficos-mensais><div class="graficos-conteudo">
+          <aside class="legenda-compartilhada" aria-label="Legenda dos gráficos">
+            <div class="legenda-secao">
+              <h3>Emissão</h3>
+              <ul>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-emissao" aria-hidden="true">■</span>Novembro</li>
+              </ul>
+            </div>
+            <div class="legenda-secao">
+              <h3>Previsão</h3>
+              <ul>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-p1f" aria-hidden="true">×</span>Um único fator (P1F)</li>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-pmf" aria-hidden="true">★</span>Múltiplos fatores (PMF)</li>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-mes-destaque" aria-hidden="true"></span>Mês em destaque</li>
+              </ul>
+            </div>
+            <div class="legenda-secao">
+              <h3>Probabilidade</h3>
+              <ul>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-probabilidade-menor" aria-hidden="true">■</span>menor</li>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-probabilidade-intermediaria" aria-hidden="true">■</span>intermediária</li>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-probabilidade-maior" aria-hidden="true">■</span>maior</li>
+              </ul>
+            </div>
+            <div class="legenda-secao">
+              <h3>Histórico</h3>
+              <ul>
+                <li class="legenda-item"><span class="legenda-marcador legenda-marcador-realizado" aria-hidden="true">●</span>Realizado</li>
+              </ul>
+            </div>
+          </aside>
+    <div class="graficos-paineis"><div class="graficos-controles" role="tablist" aria-label="Overview e meses"><button type="button" class="grafico-controle" role="tab" id="tab-overview-1" aria-controls="painel-overview-1" aria-selected="false" tabindex="-1">Overview</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-1" aria-controls="painel-detalhamento-1-1" aria-selected="false" tabindex="-1">1</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-2" aria-controls="painel-detalhamento-1-2" aria-selected="false" tabindex="-1">2</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-3" aria-controls="painel-detalhamento-1-3" aria-selected="false" tabindex="-1">3</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-4" aria-controls="painel-detalhamento-1-4" aria-selected="false" tabindex="-1">4</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-5" aria-controls="painel-detalhamento-1-5" aria-selected="false" tabindex="-1">5</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-6" aria-controls="painel-detalhamento-1-6" aria-selected="false" tabindex="-1">6</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-7" aria-controls="painel-detalhamento-1-7" aria-selected="false" tabindex="-1">7</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-8" aria-controls="painel-detalhamento-1-8" aria-selected="false" tabindex="-1">8</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-9" aria-controls="painel-detalhamento-1-9" aria-selected="false" tabindex="-1">9</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-10" aria-controls="painel-detalhamento-1-10" aria-selected="false" tabindex="-1">10</button><button type="button" class="grafico-controle ativo mes-destaque" role="tab" id="tab-detalhamento-1-11" aria-controls="painel-detalhamento-1-11" aria-selected="true" tabindex="0">11</button><button type="button" class="grafico-controle" role="tab" id="tab-detalhamento-1-12" aria-controls="painel-detalhamento-1-12" aria-selected="false" tabindex="-1">12</button></div><figure class="grafico grafico-mensal grafico-painel" id="painel-overview-1" role="tabpanel" aria-labelledby="tab-overview-1" hidden><h2>Importação de Adubos Fosfatados - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/overview.png?v=1795998685120347850" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-1" role="tabpanel" aria-labelledby="tab-detalhamento-1-1" hidden><h2>Importação de Adubos Fosfatados - Janeiro - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Janeiro.png?v=1795998685913347864" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-2" role="tabpanel" aria-labelledby="tab-detalhamento-1-2" hidden><h2>Importação de Adubos Fosfatados - Fevereiro - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Fevereiro.png?v=1795998686458347874" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-3" role="tabpanel" aria-labelledby="tab-detalhamento-1-3" hidden><h2>Importação de Adubos Fosfatados - Março - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Março.png?v=1795998687046347885" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-4" role="tabpanel" aria-labelledby="tab-detalhamento-1-4" hidden><h2>Importação de Adubos Fosfatados - Abril - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Abril.png?v=1795998687807347904" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-5" role="tabpanel" aria-labelledby="tab-detalhamento-1-5" hidden><h2>Importação de Adubos Fosfatados - Maio - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Maio.png?v=1795998688377347917" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-6" role="tabpanel" aria-labelledby="tab-detalhamento-1-6" hidden><h2>Importação de Adubos Fosfatados - Junho - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Junho.png?v=1795998688925347931" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-7" role="tabpanel" aria-labelledby="tab-detalhamento-1-7" hidden><h2>Importação de Adubos Fosfatados - Julho - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Julho.png?v=1795998689461347942" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-8" role="tabpanel" aria-labelledby="tab-detalhamento-1-8" hidden><h2>Importação de Adubos Fosfatados - Agosto - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Agosto.png?v=1795998690008347956" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-9" role="tabpanel" aria-labelledby="tab-detalhamento-1-9" hidden><h2>Importação de Adubos Fosfatados - Setembro - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Setembro.png?v=1795998690567347970" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-10" role="tabpanel" aria-labelledby="tab-detalhamento-1-10" hidden><h2>Importação de Adubos Fosfatados - Outubro - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Outubro.png?v=1795998691095347984" alt="Série mensal de previsões"></div></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-11" role="tabpanel" aria-labelledby="tab-detalhamento-1-11"><h2>Importação de Adubos Fosfatados - Novembro - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Novembro.png?v=1795998691800348003" alt="Série mensal de previsões"></div><a class="botao-fator" href="fator-mais-importante/">fatores da previsão</a></figure><figure class="grafico grafico-mensal grafico-painel" id="painel-detalhamento-1-12" role="tabpanel" aria-labelledby="tab-detalhamento-1-12" hidden><h2>Importação de Adubos Fosfatados - Dezembro - Via: Complexo Portuário do Maranhão</h2><div class="grafico-com-unidade"><p class="unidade-eixo-y" aria-label="Unidade do eixo Y: kt"><strong>kt</strong></p><img src="images/1/Dezembro.png?v=1795998692344348018" alt="Série mensal de previsões"></div></figure><p class="nota-marcador">Marcador “<span class="estrela-pmf" aria-hidden="true">★</span>” maior ⇒ maior probabilidade de ocorrência.</p></div></div></section>
+
+  </main>
+
+  <footer>
+    <div class="rodape-conteudo"><p>QuantImport · <a href="mailto:andre.bueno@quantimport.com.br">andre.bueno@quantimport.com.br</a> · Rio de Janeiro, Brasil · <a href="https://quantimportbrazil.github.io/sobre/privacidade.html">Política de Privacidade</a></p></div>
+  </footer>
+
+  <style>
+    .consentimento { position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: min(420px, calc(100% - 40px)); padding: 18px; color: var(--qi-texto); background: var(--qi-superficie); border: 1px solid var(--qi-borda); border-radius: 10px; box-shadow: 0 8px 28px rgba(16,24,40,.16); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+    .consentimento p { margin: 0 0 12px; font-size: .92rem; }
+    .consentimento a { color: var(--qi-link); }
+    .consentimento-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .consentimento button { padding: 8px 12px; color: var(--qi-superficie); background: var(--qi-acao); border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .consentimento button.recusar { color: var(--qi-azul-profundo); background: transparent; border: 1px solid var(--qi-borda); }
+  </style>
+  <div class="consentimento" id="consentimento" role="dialog" aria-label="Consentimento de cookies" hidden>
+    <p>Usamos ferramentas de análise para melhorar o site. Você pode aceitar ou recusar.</p>
+    <div class="consentimento-acoes"><button type="button" data-consent="aceito">Aceitar análise</button><button class="recusar" type="button" data-consent="recusado">Recusar</button> <a href="/sobre/privacidade.html">Política de Privacidade</a></div>
+  </div>
+  <script>
+    (function () {
+      var chave = 'quantimport-consentimento-analise';
+      function carregarAnalise() {
+        if (window.gtag) return;
+        var google = document.createElement('script'); google.async = true; google.src = 'https://www.googletagmanager.com/gtag/js?id=G-RGQQTYYPKV'; document.head.appendChild(google);
+        window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', 'G-RGQQTYYPKV');
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        var clarity = document.createElement('script'); clarity.async = true; clarity.src = 'https://www.clarity.ms/tag/y0pygl507e'; document.head.appendChild(clarity);
+      }
+      function definirConsentimento(valor) { localStorage.setItem(chave, valor); document.getElementById('consentimento').hidden = true; if (valor === 'aceito') carregarAnalise(); }
+      var escolha = localStorage.getItem(chave); var banner = document.getElementById('consentimento');
+      if (escolha === 'aceito') carregarAnalise(); else if (!escolha) banner.hidden = false;
+      document.querySelectorAll('[data-consent]').forEach(function (botao) { botao.addEventListener('click', function () { definirConsentimento(botao.dataset.consent); }); });
+    }());
+  </script>
+
+<script>
+(function () {
+  var nomesMeses = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+  ];
+  document.querySelectorAll('.graficos-mensais').forEach(function (grupo) {
+    var figuras = Array.from(grupo.querySelectorAll('figure.grafico-mensal'));
+    if (!figuras.length) return;
+    var botoes = Array.from(grupo.querySelectorAll('[role="tab"]'));
+    if (!botoes.length) {
+      var legenda = grupo.querySelector('.legenda-compartilhada');
+      var controles = document.createElement('div');
+      controles.className = 'graficos-controles';
+      controles.setAttribute('role', 'tablist');
+      controles.setAttribute('aria-label', 'Overview e meses');
+      var conteudo = document.createElement('div');
+      conteudo.className = 'graficos-conteudo';
+      var paineis = document.createElement('div');
+      paineis.className = 'graficos-paineis';
+      if (legenda) conteudo.appendChild(legenda);
+      conteudo.appendChild(paineis);
+      grupo.insertBefore(conteudo, grupo.firstChild);
+      paineis.appendChild(controles);
+      figuras.forEach(function (figura, indice) {
+        var imagem = figura.querySelector('img');
+        var caminho = imagem ? decodeURIComponent(imagem.getAttribute('src').split('?')[0]) : '';
+        var nome = caminho.split('/').pop();
+        var overview = nome.toLowerCase() === 'overview.png';
+        var mes = nomesMeses.indexOf(nome.replace(/\.png$/i, '')) + 1;
+        var identificador = overview ? 'overview-1' : 'detalhamento-1-' + (mes || indice);
+        var tabId = 'tab-' + identificador;
+        var painelId = 'painel-' + identificador;
+        var botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'grafico-controle' + (indice === 0 ? ' ativo' : '');
+        botao.id = tabId;
+        botao.setAttribute('role', 'tab');
+        botao.setAttribute('aria-controls', painelId);
+        botao.setAttribute('aria-selected', indice === 0 ? 'true' : 'false');
+        botao.tabIndex = indice === 0 ? 0 : -1;
+        botao.textContent = overview ? 'Overview' : String(mes || indice);
+        figura.id = painelId;
+        figura.classList.add('grafico-painel');
+        figura.setAttribute('role', 'tabpanel');
+        figura.setAttribute('aria-labelledby', tabId);
+        figura.hidden = indice !== 0;
+        controles.appendChild(botao);
+        paineis.appendChild(figura);
+      });
+      var nota = grupo.querySelector('.nota-marcador');
+      if (nota) paineis.appendChild(nota);
+      botoes = Array.from(controles.querySelectorAll('[role="tab"]'));
+    }
+    var paineisVisiveis = Array.from(grupo.querySelectorAll('[role="tabpanel"]'));
+    function ativar(botao, moverFoco) {
+      botoes.forEach(function (item) {
+        var ativo = item === botao;
+        item.setAttribute('aria-selected', ativo ? 'true' : 'false');
+        item.tabIndex = ativo ? 0 : -1;
+        item.classList.toggle('ativo', ativo);
+      });
+      paineisVisiveis.forEach(function (painel) {
+        painel.hidden = painel.id !== botao.getAttribute('aria-controls');
+      });
+      if (moverFoco) botao.focus();
+    }
+    botoes.forEach(function (botao, indice) {
+      botao.addEventListener('click', function () { ativar(botao, false); });
+      botao.addEventListener('keydown', function (evento) {
+        var proximo = indice;
+        if (evento.key === 'ArrowRight') proximo = (indice + 1) % botoes.length;
+        else if (evento.key === 'ArrowLeft') proximo = (indice + botoes.length - 1) % botoes.length;
+        else if (evento.key === 'Home') proximo = 0;
+        else if (evento.key === 'End') proximo = botoes.length - 1;
+        else return;
+        evento.preventDefault();
+        ativar(botoes[proximo], true);
+      });
+    });
+  });
+}());
+</script>
+</body>
+</html>

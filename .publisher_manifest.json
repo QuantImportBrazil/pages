@@ -1,3 +1,8 @@
 [
-  "importacoes/produto-adubos/destino-rs"
+  "exportacoes/produto-algodao-nao-cardado/origem-mt",
+  "exportacoes/produto-soja-mesmo-triturada/origem-rio-verde/destino-china",
+  "importacoes/produto-adubos-binarios-np-ou-nk-ou-pk/destino-candeias",
+  "importacoes/produto-adubos-fosfatados/via-cplx-port-ma",
+  "importacoes/produto-defensivos-agricolas/destino-guaratingueta",
+  "importacoes/produto-mop/origem-russia/via-cplx-port-es/destino-mg"
 ]
