@@ -1,8 +1,13 @@
 [
+  "exportacoes/produto-algodao-nao-cardado-nem-penteado-simplesmente-debulhado/origem-mt",
   "exportacoes/produto-algodao-nao-cardado/origem-mt",
+  "exportacoes/produto-soja-mesmo-triturada-exceto-para-semeadura/origem-ba",
   "exportacoes/produto-soja-mesmo-triturada/origem-rio-verde/destino-china",
   "importacoes/produto-adubos-com-dois-ou-tres-dos-elementos-npk/destino-candeias",
+  "importacoes/produto-adubos-com-dois-ou-tres-dos-npk/destino-candeias",
   "importacoes/produto-adubos-fosfatados/via-cplx-port-ma",
   "importacoes/produto-defensivos-agricolas/destino-guaratingueta",
-  "importacoes/produto-mop/origem-russia/via-cplx-port-es/destino-mg"
+  "importacoes/produto-defesnsivos-sh4-3808/destino-guaratingueta",
+  "importacoes/produto-mop/origem-russia/via-cplx-port-es/destino-mg",
+  "importacoes/produto-outros-cloretos-de-potassio/origem-russia/via-cplx-port-es/destino-mg"
 ]

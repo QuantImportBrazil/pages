@@ -408,8 +408,13 @@
         padding: 16px;
       }
 
-      .grafico-controle {
-        flex: 1 1 44px;
+      .graficos-controles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grafico-controle[aria-controls^="painel-overview"] {
+        grid-column: 1 / -1;
       }
 
       .legenda-secao {
