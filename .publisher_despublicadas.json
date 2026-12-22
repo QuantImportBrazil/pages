@@ -1,0 +1,91 @@
+[
+  {
+    "dc": "2611",
+    "ua": {
+      "comex": "u",
+      "direcao": "E",
+      "CO_PRDT": "9",
+      "CO_GEO1": null,
+      "CO_GEO2": null,
+      "CO_GEO3": null,
+      "nivel_geo": "Brasil",
+      "nivel_prdt": "CO_SH2"
+    }
+  },
+  {
+    "dc": "2610",
+    "ua": {
+      "comex": "m",
+      "direcao": "E",
+      "CO_PRDT": "1201",
+      "CO_GEO1": "5318805",
+      "CO_GEO2": null,
+      "CO_GEO3": "160",
+      "nivel_geo": "CO_MUN",
+      "nivel_prdt": "CO_SH4"
+    }
+  },
+  {
+    "dc": "2610",
+    "ua": {
+      "comex": "m",
+      "direcao": "I",
+      "CO_PRDT": "3105",
+      "CO_GEO1": "2906501",
+      "CO_GEO2": null,
+      "CO_GEO3": null,
+      "nivel_geo": "CO_MUN",
+      "nivel_prdt": "CO_SH4"
+    }
+  },
+  {
+    "dc": "2610",
+    "ua": {
+      "comex": "u",
+      "direcao": "E",
+      "CO_PRDT": "52010020",
+      "CO_GEO1": "MT",
+      "CO_GEO2": null,
+      "CO_GEO3": null,
+      "nivel_geo": "UF",
+      "nivel_prdt": "CO_NCM"
+    }
+  },
+  {
+    "dc": "2610",
+    "ua": {
+      "comex": "u",
+      "direcao": "I",
+      "CO_PRDT": "31042090",
+      "CO_GEO1": "MG",
+      "CO_GEO2": "cplx_ES",
+      "CO_GEO3": "676",
+      "nivel_geo": "UF",
+      "nivel_prdt": "CO_NCM"
+    }
+  },
+  {
+    "dc": "2610",
+    "pagina": "importacoes/produto-adubos-com-dois-ou-tres-dos-npk/destino-candeias"
+  },
+  {
+    "dc": "2610",
+    "pagina": "importacoes/produto-outros-cloretos-de-potassio/origem-russia/via-cplx-port-es/destino-mg"
+  },
+  {
+    "dc": "2610",
+    "pagina": "exportacoes/produto-soja-mesmo-triturada/origem-rio-verde/destino-china"
+  },
+  {
+    "dc": "2610",
+    "pagina": "exportacoes/produto-algodao-nao-cardado/origem-mt"
+  },
+  {
+    "dc": "2610",
+    "pagina": "exportacoes/produto-algodao-nao-cardado-nem-penteado-simplesmente-debulhado/origem-mt"
+  },
+  {
+    "dc": "2611",
+    "pagina": "exportacoes/produto-cafe-cha-mate-e-especiarias"
+  }
+]
